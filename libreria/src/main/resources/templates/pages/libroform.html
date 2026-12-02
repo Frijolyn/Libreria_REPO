@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.css" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <title>Home</title>
+</head>
+<body>
+<div th:replace="fragments/nav :: navbar"></div>
+
+<form th:action="@{/libros/registrarLibro}" method="post" th:object="${libro}" class="max-w-sm mx-auto mt-20 space-y-8">
+    <div>
+        <input hidden th:field="*{id}" type="number" id="id" class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-2.5 py-2 shadow-xs placeholder:text-body" required />
+    </div>
+    <div>
+        <label for="title" class="block mb-2.5 text-sm font-medium text-heading">Título</label>
+        <input th:field="*{title}" type="text" id="title" class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-2.5 py-2 shadow-xs placeholder:text-body" required />
+    </div>
+    <div>
+        <label for="editorial" class="block mb-2.5 text-sm font-medium text-heading">Editorial</label>
+        <input th:field="*{editorial}" type="text" id="editorial" class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body" required />
+    </div>
+
+    <div>
+        <label for="genero" class="block mb-2.5 text-sm font-medium text-heading">Género</label>
+        <input th:field="*{genero}" type="text" id="genero" class="bg-neutral-secondary-medium border border-default-medium text-heading text-base rounded-base focus:ring-brand focus:border-brand block w-full px-3.5 py-3 shadow-xs placeholder:text-body" required />
+    </div>
+
+    <div>
+        <label for="numero_paginas" class="block mb-2.5 text-sm font-medium text-heading">Número de páginas</label>
+        <input th:field="*{numero_paginas}" type="number" min="1" id="numero_paginas" class="bg-neutral-secondary-medium border border-default-medium text-heading text-base rounded-base focus:ring-brand focus:border-brand block w-full px-4 py-3.5 shadow-xs placeholder:text-body" />
+    </div>
+
+    <button type="submit">Enviar</button>
+</form>
+</body>
+</html>
