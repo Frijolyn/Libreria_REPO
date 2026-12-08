@@ -39,8 +39,17 @@ public class LibroController {
     }
     //2. Enviar los datos a la bd
     @PostMapping("/registrarLibro")
-    public String guardarLibro(Libro libro){
-        libroService.guardarlibro(libro);
+    public String guardarLibro(@Valid @ModelAttribute Libro libro, BindingResult bindingResult, Model model) {
+        
+        // 1. Verificamos si el formulario tiene errores de validación (Regex fallidas)
+        if (bindingResult.hasErrors()) {
+            // Si hay errores, devolvemos la misma página del formulario.
+            // Thymeleaf leerá el objeto "bindingResult" y mostrará los mensajes en rojo.
+            return "pages/libroform";
+        }
+        
+        // 2. Si todo está correcto, guardamos en la base de datos
+        libroService.guardarLibro(libro);
         return "redirect:/libros";
     }
     // ACTUALIZAR

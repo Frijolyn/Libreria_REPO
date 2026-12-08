@@ -34,6 +34,39 @@
         <input th:field="*{numero_paginas}" type="number" min="1" id="numero_paginas" class="bg-neutral-secondary-medium border border-default-medium text-heading text-base rounded-base focus:ring-brand focus:border-brand block w-full px-4 py-3.5 shadow-xs placeholder:text-body" />
     </div>
 
+    <!-- ============================================== -->
+    <!-- NUEVOS CAMPOS CON VALIDACIÓN (Mismo estilo) -->
+    <!-- ============================================== -->
+
+    <!-- ISBN -->
+    <div>
+        <label for="isbn" class="block mb-2.5 text-sm font-medium text-heading">ISBN (13 números)</label>
+        <input th:field="*{isbn}" type="text" id="isbn" placeholder="Ej: 9781234567890" class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-2.5 py-2 shadow-xs placeholder:text-body" />
+        
+        <!-- Mensaje de error para ISBN -->
+        <p th:if="${#fields.hasErrors('isbn')}" th:errors="*{isbn}" class="mt-2 text-sm text-red-600 font-bold"></p>
+    </div>
+
+    <!-- AÑO DE PUBLICACIÓN -->
+    <div>
+        <label for="anioPublicacion" class="block mb-2.5 text-sm font-medium text-heading">Año de Publicación</label>
+        <input th:field="*{anioPublicacion}" type="text" id="anioPublicacion" placeholder="Ej: 2024" class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-2.5 py-2 shadow-xs placeholder:text-body" />
+        
+        <!-- Mensaje de error para Año -->
+        <p th:if="${#fields.hasErrors('anioPublicacion')}" th:errors="*{anioPublicacion}" class="mt-2 text-sm text-red-600 font-bold"></p>
+    </div>
+
+    <!-- IDIOMA -->
+    <div>
+        <label for="idioma" class="block mb-2.5 text-sm font-medium text-heading">Idioma</label>
+        <input th:field="*{idioma}" type="text" id="idioma" placeholder="Ej: Español" class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-2.5 py-2 shadow-xs placeholder:text-body" />
+        
+        <!-- Mensaje de error para Idioma -->
+        <p th:if="${#fields.hasErrors('idioma')}" th:errors="*{idioma}" class="mt-2 text-sm text-red-600 font-bold"></p>
+    </div>
+
+    <!-- ============================================== -->
+
     <button type="submit">Enviar</button>
 </form>
 </body>
